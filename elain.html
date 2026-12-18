@@ -1,41 +1,170 @@
+
 <!DOCTYPE html>
 <html lang="fi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
     <title>Tassula - Eläimet</title>
 </head>
 <body>
 
-    <header>
-        <h1>Tassula</h1>
+    <header class="ylatunniste">
+        <a href="index.html" class="logo" aria-label="Tassula – etusivu">
+            <div class="logo-kuvake" aria-hidden="true">
+                🐾
+            </div>
 
-        <nav>
+            <div class="logo-tekstit">
+                <h1>Tassula</h1>
+                <p>Jokaiselle oma koti</p>
+            </div>
+        </a>
+
+        <nav aria-label="Päänavigaatio">
             <a href="index.html">Etusivu</a>
-            <a href="elain.html">Eläimet</a>
+            <a href="elain.html" aria-current="page">Eläimet</a>
             <a href="adoptio.html">Adoptio</a>
             <a href="yhteystiedot.html">Yhteystiedot</a>
         </nav>
     </header>
+
 
     <main>
         <h2>Kotia etsivät eläimet</h2>
 
         <p>Tutustu eläimiin, jotka odottavat uutta kotia.</p>
 
-        <h3>Kissat</h3>
-        <p>Täällä esitellään kotia etsivät kissat.</p>
+        <section aria-labelledby="suodatus-otsikko">
+            <h3 id="suodatus-otsikko">Rajaa eläimiä</h3>
 
-        <h3>Koirat</h3>
-        <p>Täällä esitellään kotia etsivät koirat.</p>
+            <div class="suodattimet">
+                <button type="button" data-filter="all"
+                    aria-pressed="true" class="aktiivinen">
+                    Kaikki
+                </button>
 
-        <h3>Muut eläimet</h3>
-        <p>Täällä esitellään muut kotia etsivät eläimet.</p>
+                <button type="button" data-filter="kissa"
+                    aria-pressed="false">
+                    Kissat
+                </button>
+
+                <button type="button" data-filter="koira"
+                    aria-pressed="false">
+                    Koirat
+                </button>
+
+                <button type="button" data-filter="muu"
+                    aria-pressed="false">
+                    Muut eläimet
+                </button>
+            </div>
+
+            <p id="suodatus-ilmoitus" aria-live="polite">
+                Näytetään kaikki eläimet.
+            </p>
+        </section>
+
+        <section class="elainlista" aria-label="Kotia etsivät eläimet">
+
+            <article class="elainkortti" data-category="kissa">
+                <h3>Miisu</h3>
+                <img src="kuvat/miisu.jpeg" alt="Miisu-kissa">
+                <p>Miisu on ystävällinen kissa, joka etsii rauhallista kotia.</p>
+                <button type="button" class="adoptoitu-painike">
+                    Merkitse Miisu adoptoiduksi
+                </button>
+            </article>
+
+            <article class="elainkortti" data-category="koira">
+                <h3>Rekku</h3>
+                <img src="kuvat/rekku.jpeg" alt="Rekku-koira">
+                <p>Rekku on iloinen koira, joka kaipaa aktiivista kotia.</p>
+                <button type="button" class="adoptoitu-painike">
+                    Merkitse Rekku adoptoiduksi
+                </button>
+            </article>
+
+            <article class="elainkortti" data-category="muu">
+                <h3>Nuppu</h3>
+                <img src="kuvat/nuppu.jpeg" alt="Nuppu-kani">
+                <p>Nuppu on pieni kani, joka etsii uutta kotia.</p>
+                <button type="button" class="adoptoitu-painike">
+                    Merkitse Nuppu adoptoiduksi
+                </button>
+            </article>
+
+        </section>
     </main>
 
     <footer>
         <p>Tassula - Eläinsuojelu</p>
     </footer>
+
+    <script>
+        const suodatuspainikkeet = document.querySelectorAll("[data-filter]");
+        const elainkortit = document.querySelectorAll(".elainkortti");
+        const ilmoitus = document.getElementById("suodatus-ilmoitus");
+
+        // Adoptoiduksi merkitseminen
+        elainkortit.forEach(function(elain) {
+            const painike = elain.querySelector(".adoptoitu-painike");
+
+            painike.addEventListener("click", function() {
+                elain.classList.add("adoptoitu");
+                elain.hidden = true;
+
+                ilmoitus.textContent =
+                    elain.querySelector("h3").textContent +
+                    " on merkitty adoptoiduksi ja poistettu listalta.";
+            });
+        });
+
+        // Eläinten suodattaminen
+        suodatuspainikkeet.forEach(function(painike) {
+            painike.addEventListener("click", function() {
+
+                const valittuKategoria = painike.dataset.filter;
+
+                suodatuspainikkeet.forEach(function(p) {
+                    p.classList.remove("aktiivinen");
+                    p.setAttribute("aria-pressed", "false");
+                });
+
+                painike.classList.add("aktiivinen");
+                painike.setAttribute("aria-pressed", "true");
+
+                let nakyviaElainkortteja = 0;
+
+                elainkortit.forEach(function(elain) {
+
+                    if (elain.classList.contains("adoptoitu")) {
+                        elain.hidden = true;
+                    }
+                    else if (
+                        valittuKategoria === "all" ||
+                        elain.dataset.category === valittuKategoria
+                    ) {
+                        elain.hidden = false;
+                        nakyviaElainkortteja++;
+                    }
+                    else {
+                        elain.hidden = true;
+                    }
+
+                });
+
+                if (nakyviaElainkortteja === 0) {
+                    ilmoitus.textContent = "Tässä kategoriassa ei ole tällä hetkellä eläimiä.";
+                }
+                else {
+                    ilmoitus.textContent =
+                        "Näytetään " + nakyviaElainkortteja + " eläintä.";
+                }
+
+            });
+        });
+    </script>
 
 </body>
 </html>

@@ -1,18 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="fi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
     <title>Tassula - Etusivu</title>
 </head>
 <body>
 
-    <header>
-        <h1>Tassula</h1>
-        <p>Autamme eläimiä löytämään rakastavan kodin.</p>
+    <header class="ylatunniste">
+        <a href="index.html" class="logo" aria-label="Tassula – etusivu">
+            <div class="logo-kuvake" aria-hidden="true">
+                🐾
+            </div>
 
-        <nav>
-            <a href="index.html">Etusivu</a>
+            <div class="logo-tekstit">
+                <h1>Tassula</h1>
+                <p>Jokaiselle oma koti</p>
+            </div>
+        </a>
+
+        <nav aria-label="Päänavigaatio">
+            <a href="index.html" aria-current="page">Etusivu</a>
             <a href="elain.html">Eläimet</a>
             <a href="adoptio.html">Adoptio</a>
             <a href="yhteystiedot.html">Yhteystiedot</a>
@@ -21,6 +31,7 @@
 
     <main>
         <h2>Tervetuloa Tassulaan!</h2>
+
         <p>
             Olemme vapaaehtoisvoimin toimiva eläinsuoja
             Seinäjoen lähellä. Autamme kotia etsiviä eläimiä
