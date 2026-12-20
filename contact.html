@@ -1,0 +1,79 @@
+
+
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <title>Tassula - Yhteystiedot</title>
+</head>
+<body>
+
+    <header class="ylatunniste">
+        <a href="index.html" class="logo" aria-label="Tassula – etusivu">
+            <div class="logo-kuvake" aria-hidden="true">
+                🐾
+            </div>
+
+            <div class="logo-tekstit">
+                <span>Tassula</span>
+                <p>Jokaiselle oma koti</p>
+            </div>
+        </a>
+
+        <nav aria-label="Päänavigaatio">
+            <a href="index.html">Etusivu</a>
+            <a href="listing.html">Eläimet</a>
+            <a href="about.html">Adoptio</a>
+            <a href="contact.html" aria-current="page">Yhteystiedot</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Ota yhteyttä</h1>
+
+        <p>Kiinnostuitko jostakin eläimestämme? Lähetä meille kysely!</p>
+
+        <section aria-labelledby="lomake-otsikko">
+            <h2 id="lomake-otsikko">Lähetä yhteydenottopyyntö</h2>
+
+            <p>
+                Täytä alla oleva lomake, niin voimme tutustua
+                kysymykseesi ja olla sinuun yhteydessä.
+                Kaikki tähdellä merkityt kentät ovat pakollisia.
+            </p>
+
+            <form>
+                <div class="lomakekentta">
+                    <label for="nimi">Nimi *</label>
+                    <input type="text" id="nimi" name="nimi"
+                        autocomplete="name" required>
+                </div>
+
+                <div class="lomakekentta">
+                    <label for="sahkoposti">Sähköposti *</label>
+                    <input type="email" id="sahkoposti" name="sahkoposti"
+                        autocomplete="email" required>
+                </div>
+
+                <div class="lomakekentta">
+                    <label for="viesti">Viesti *</label>
+                    <textarea id="viesti" name="viesti"
+                        rows="5" required></textarea>
+                </div>
+
+                <button type="submit">Lähetä kysely</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Tassula - Eläinsuojelu</p>
+    </footer>
+
+</body>
+</html>
+
+
+

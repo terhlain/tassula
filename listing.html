@@ -1,10 +1,11 @@
 
+
 <!DOCTYPE html>
 <html lang="fi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" type="text/css" href="style.css">
     <title>Tassula - Eläimet</title>
 </head>
 <body>
@@ -16,27 +17,26 @@
             </div>
 
             <div class="logo-tekstit">
-                <h1>Tassula</h1>
+                <span>Tassula</span>
                 <p>Jokaiselle oma koti</p>
             </div>
         </a>
 
         <nav aria-label="Päänavigaatio">
             <a href="index.html">Etusivu</a>
-            <a href="elain.html" aria-current="page">Eläimet</a>
-            <a href="adoptio.html">Adoptio</a>
-            <a href="yhteystiedot.html">Yhteystiedot</a>
+            <a href="listing.html" aria-current="page">Eläimet</a>
+            <a href="about.html">Adoptio</a>
+            <a href="contact.html">Yhteystiedot</a>
         </nav>
     </header>
 
-
     <main>
-        <h2>Kotia etsivät eläimet</h2>
+        <h1>Kotia etsivät eläimet</h1>
 
         <p>Tutustu eläimiin, jotka odottavat uutta kotia.</p>
 
         <section aria-labelledby="suodatus-otsikko">
-            <h3 id="suodatus-otsikko">Rajaa eläimiä</h3>
+            <h2 id="suodatus-otsikko">Rajaa eläimiä</h2>
 
             <div class="suodattimet">
                 <button type="button" data-filter="all"
@@ -65,34 +65,40 @@
             </p>
         </section>
 
-        <section class="elainlista" aria-label="Kotia etsivät eläimet">
+        <section class="elainlista" aria-labelledby="elainlista-otsikko">
 
-            <article class="elainkortti" data-category="kissa">
-                <h3>Miisu</h3>
-                <img src="kuvat/miisu.jpeg" alt="Miisu-kissa">
-                <p>Miisu on ystävällinen kissa, joka etsii rauhallista kotia.</p>
-                <button type="button" class="adoptoitu-painike">
-                    Merkitse Miisu adoptoiduksi
-                </button>
-            </article>
+            <h2 id="elainlista-otsikko">Tutustu eläimiin</h2>
 
-            <article class="elainkortti" data-category="koira">
-                <h3>Rekku</h3>
-                <img src="kuvat/rekku.jpeg" alt="Rekku-koira">
-                <p>Rekku on iloinen koira, joka kaipaa aktiivista kotia.</p>
-                <button type="button" class="adoptoitu-painike">
-                    Merkitse Rekku adoptoiduksi
-                </button>
-            </article>
+            <ul id="items">
 
-            <article class="elainkortti" data-category="muu">
-                <h3>Nuppu</h3>
-                <img src="kuvat/nuppu.jpeg" alt="Nuppu-kani">
-                <p>Nuppu on pieni kani, joka etsii uutta kotia.</p>
-                <button type="button" class="adoptoitu-painike">
-                    Merkitse Nuppu adoptoiduksi
-                </button>
-            </article>
+                <li class="elainkortti" data-category="kissa">
+                    <h3>Miisu</h3>
+                    <img src="kuvat/miisu.jpeg" alt="Miisu-kissa istuu pöydällä ja katsoo kameraan">
+                    <p>Miisu on ystävällinen kissa, joka etsii rauhallista kotia.</p>
+                    <button type="button" class="adoptoitu-painike">
+                        Merkitse Miisu adoptoiduksi
+                    </button>
+                </li>
+
+                <li class="elainkortti" data-category="koira">
+                    <h3>Rekku</h3>
+                    <img src="kuvat/rekku.jpeg" alt="Rekku-koira rannalla">
+                    <p>Rekku on iloinen koira, joka kaipaa aktiivista kotia.</p>
+                    <button type="button" class="adoptoitu-painike">
+                        Merkitse Rekku adoptoiduksi
+                    </button>
+                </li>
+
+                <li class="elainkortti" data-category="muu">
+                    <h3>Nuppu</h3>
+                    <img src="kuvat/nuppu.jpeg" alt="Nuppu-kani syö ruohoa nurmikolla">
+                    <p>Nuppu on pieni kani, joka etsii uutta kotia.</p>
+                    <button type="button" class="adoptoitu-painike">
+                        Merkitse Nuppu adoptoiduksi
+                    </button>
+                </li>
+
+            </ul>
 
         </section>
     </main>
@@ -168,3 +174,5 @@
 
 </body>
 </html>
+
+

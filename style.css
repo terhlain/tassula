@@ -1,3 +1,4 @@
+
 /* YLEISET ASETUKSET */
 
 * {
@@ -22,9 +23,18 @@ h1, h2, h3 {
     color: #3b1f2b;
 }
 
+h1 {
+    font-size: 32px;
+}
+
 h2 {
     margin-top: 0;
     font-size: 28px;
+}
+
+h3 {
+    margin-top: 0;
+    font-size: 22px;
 }
 
 a {
@@ -49,6 +59,7 @@ a:hover {
     border-bottom: 2px solid #eadbd5;
 }
 
+
 /* LOGO */
 
 .logo {
@@ -70,10 +81,13 @@ a:hover {
     font-size: 28px;
 }
 
-.logo-tekstit h1 {
+.logo-tekstit span {
     color: #3b1f2b;
     margin: 0;
     font-size: 30px;
+    font-weight: bold;
+    line-height: 1.2;
+    display: block;
 }
 
 .logo-tekstit p {
@@ -81,6 +95,7 @@ a:hover {
     margin: 3px 0 0;
     font-size: 13px;
 }
+
 
 /* NAVIGOINTI */
 
@@ -136,9 +151,12 @@ a:hover {
 }
 
 
-/* ELÄINKORTIT */
+/* ELÄINLISTA JA ELÄINKORTIT */
 
-.elainlista {
+#items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 20px;
@@ -151,6 +169,11 @@ a:hover {
     background-color: white;
 }
 
+.elainkortti h3 {
+    margin-top: 0;
+    font-size: 22px;
+}
+
 .elainkortti img {
     width: 100%;
     max-width: 300px;
@@ -159,10 +182,6 @@ a:hover {
     border-radius: 8px;
     display: block;
     margin-bottom: 15px;
-}
-
-.elainkortti h3 {
-    margin-top: 0;
 }
 
 
@@ -219,13 +238,13 @@ button:hover {
 }
 
 
-/* ADOPTION LISTA */
+/* ADOPTIO- JA MUUT LISTAT */
 
 main ol {
     padding-left: 25px;
 }
 
-main li {
+main ol li {
     margin-bottom: 12px;
 }
 
@@ -280,7 +299,7 @@ button:focus-visible {
         padding: 12px 8px;
     }
 
-    .logo-tekstit h1 {
+    .logo-tekstit span {
         font-size: 26px;
     }
 
@@ -288,7 +307,7 @@ button:focus-visible {
         padding: 25px 20px;
     }
 
-    .elainlista {
+    #items {
         grid-template-columns: 1fr;
     }
 
@@ -302,6 +321,7 @@ button:focus-visible {
 }
 
 @media (max-width: 360px) {
+
     .ylatunniste nav {
         grid-template-columns: 1fr;
     }
@@ -311,8 +331,11 @@ button:focus-visible {
 /* VÄHENNETYN LIIKKEEN ASETUS */
 
 @media (prefers-reduced-motion: reduce) {
+
     .ylatunniste nav a {
         transition: none;
     }
 }
+
+
 
